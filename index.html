@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Cuxá | Comida maranhense no Centro Histórico de São Luís</title>
+<meta name="description" content="Restaurante de comida maranhense no Centro Histórico de São Luís. Cardápio online, pedido pelo WhatsApp e reserva de mesa. Projeto conceito para portfólio.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/young-serif@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/figtree@5/index.css">
+<style>
+:root{
+  --azulejo:#1F4E8C;   /* azul dos azulejos do Centro Histórico */
+  --azul-esc:#163A6A;
+  --cal:#FFFFFF;       /* parede caiada */
+  --fundo:#F2F5FA;
+  --jucara:#5B1F4A;    /* roxo da juçara */
+  --cuxa:#5F8A2B;      /* verde da vinagreira */
+  --tinta:#1A2333;
+  --cinza:#5A6678;
+  --linha:#D6DEEA;
+  --titulo:"Young Serif",Georgia,serif;
+  --texto:"Figtree Variable","Figtree","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{font-family:var(--texto);font-size:17px;line-height:1.6;color:var(--tinta);background:var(--fundo)}
+:focus-visible{outline:3px solid #E9A93B;outline-offset:3px}
+.container{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--titulo);font-weight:400;line-height:1.12;letter-spacing:-.005em}
+h1{font-size:clamp(2.4rem,5.2vw,3.9rem)}
+h2{font-size:clamp(1.9rem,3.5vw,2.6rem);margin-bottom:.5rem}
+h3{font-size:1.2rem}
+.intro{color:var(--cinza);max-width:56ch}
+section{padding:5rem 0}
+
+/* padrão de azulejo, feito em SVG */
+.azulejo{background-color:var(--cal);background-size:84px 84px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 84'%3E%3Crect width='84' height='84' fill='%23ffffff'/%3E%3Cg fill='none' stroke='%231F4E8C' stroke-width='3'%3E%3Ccircle cx='42' cy='42' r='14'/%3E%3Cpath d='M42 0v14M42 70v14M0 42h14M70 42h14'/%3E%3C/g%3E%3Cg fill='%231F4E8C'%3E%3Cpath d='M42 30c4 6 4 18 0 24c-4-6-4-18 0-24z'/%3E%3Cpath d='M30 42c6-4 18-4 24 0c-6 4-18 4-24 0z'/%3E%3Cpath d='M0 0h14a14 14 0 0 1-14 14zM84 0v14a14 14 0 0 1-14-14zM0 84v-14a14 14 0 0 1 14 14zM84 84h-14a14 14 0 0 1 14-14z'/%3E%3C/g%3E%3C/svg%3E")}
+
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:700 1rem var(--texto);padding:.85rem 1.35rem;border-radius:10px;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn-roxo{background:var(--jucara);color:#fff}
+.btn-roxo:hover{background:#71295C}
+.btn-linha{border-color:var(--azulejo);color:var(--azulejo);background:var(--cal)}
+.btn-linha:hover{background:#E8EFF9}
+
+/* topo */
+.topo{background:var(--azulejo);color:#fff;position:sticky;top:0;z-index:20}
+.topo .container{display:flex;align-items:center;justify-content:space-between;height:66px;gap:1rem}
+.marca{font-family:var(--titulo);font-size:1.55rem;color:#fff;text-decoration:none}
+.menu ul{display:flex;gap:1.6rem;list-style:none}
+.menu a{color:#fff;text-decoration:none;font-weight:600;opacity:.9}
+.menu a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.abrir-menu{display:none;font:700 .95rem var(--texto);color:#fff;background:none;border:2px solid rgba(255,255,255,.5);border-radius:8px;padding:.4rem .8rem;cursor:pointer}
+
+/* hero */
+.hero{padding:0}
+.hero .faixa{height:150px}
+.hero .painel{background:var(--cal);margin-top:-90px;position:relative;border-radius:14px;padding:2.6rem 2.8rem;box-shadow:0 20px 50px -28px rgba(31,78,140,.55);display:grid;grid-template-columns:1.25fr .75fr;gap:2.5rem;align-items:end}
+.hero p.sub{color:var(--cinza);font-size:1.12rem;margin:1rem 0 1.8rem;max-width:48ch}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:.8rem}
+.funcionamento{border-left:3px solid var(--azulejo);padding-left:1.4rem;display:grid;gap:.9rem;font-size:.97rem}
+.funcionamento b{display:block;font-size:.88rem;color:var(--azulejo)}
+
+/* cardápio */
+.cardapio .topo-cardapio{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.abas{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.aba{font:600 .97rem var(--texto);padding:.55rem 1.05rem;border-radius:999px;border:1.5px solid var(--linha);background:var(--cal);color:var(--tinta);cursor:pointer}
+.aba:hover{border-color:var(--azulejo)}
+.aba[aria-selected="true"]{background:var(--azulejo);border-color:var(--azulejo);color:#fff}
+.cardapio-grade{display:grid;grid-template-columns:1fr 340px;gap:2rem;align-items:start}
+.itens{background:var(--cal);border-radius:14px;padding:.4rem 1.6rem}
+.item{display:grid;grid-template-columns:1fr auto;gap:.4rem 1.5rem;padding:1.25rem 0;border-bottom:1px dashed var(--linha)}
+.item:last-child{border-bottom:0}
+.item h3{font-size:1.18rem}
+.item p{color:var(--cinza);font-size:.95rem;grid-column:1}
+.item .preco{font-weight:700;font-size:1.05rem;white-space:nowrap;text-align:right}
+.item .tag{display:inline-block;font:600 .78rem var(--texto);color:var(--cuxa);border:1.5px solid var(--cuxa);border-radius:999px;padding:0 .5rem;margin-left:.4rem;vertical-align:middle}
+.qtd{grid-column:2;grid-row:2;display:flex;align-items:center;gap:.4rem;justify-self:end}
+.qtd button{width:34px;height:34px;border-radius:8px;border:1.5px solid var(--azulejo);background:var(--cal);color:var(--azulejo);font:700 1.15rem var(--texto);cursor:pointer;line-height:1}
+.qtd button:hover{background:#E8EFF9}
+.qtd button.mais{background:var(--azulejo);color:#fff}
+.qtd span{min-width:1.4rem;text-align:center;font-weight:700}
+
+.pedido{background:var(--cal);border-radius:14px;padding:1.5rem;position:sticky;top:86px;border-top:6px solid var(--jucara)}
+.pedido h3{margin-bottom:.8rem}
+.pedido ul{list-style:none;display:grid;gap:.5rem;font-size:.95rem;max-height:260px;overflow:auto}
+.pedido li{display:flex;justify-content:space-between;gap:1rem}
+.pedido .vazio{color:var(--cinza)}
+.total{display:flex;justify-content:space-between;border-top:1px solid var(--linha);margin-top:1rem;padding-top:.9rem;font-weight:700;font-size:1.1rem}
+.pedido .btn{width:100%;justify-content:center;margin-top:1rem}
+.pedido .btn[disabled]{opacity:.45;cursor:not-allowed}
+.pedido small{display:block;margin-top:.7rem;color:var(--cinza);font-size:.85rem}
+
+dialog{border:0;border-radius:14px;padding:1.8rem;max-width:460px;width:calc(100% - 32px);color:var(--tinta)}
+dialog::backdrop{background:rgba(26,35,51,.55)}
+dialog pre{white-space:pre-wrap;font:.95rem/1.55 var(--texto);background:#E9F7EE;border-radius:10px;padding:1rem;margin:1rem 0;border-left:4px solid #25A55B}
+dialog p{color:var(--cinza);font-size:.93rem}
+dialog .btn{margin-top:1rem}
+
+/* a casa */
+.casa{background:var(--cal)}
+.casa .grade{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.casa .quadro-azulejo{aspect-ratio:4/3;border-radius:14px;border:10px solid var(--cal);box-shadow:0 0 0 1px var(--linha);position:relative}
+.casa .quadro-azulejo span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--cal);padding:1rem 1.4rem;border-radius:10px;font-family:var(--titulo);font-size:1.4rem;color:var(--azulejo);text-align:center;line-height:1.2}
+.casa p+p{margin-top:1rem}
+.casa .intro{max-width:none}
+
+/* reserva */
+.reserva .grade{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:start}
+.info{list-style:none;display:grid;gap:1rem;margin-top:1.6rem}
+.info li{display:grid;grid-template-columns:110px 1fr;gap:1rem;padding-bottom:1rem;border-bottom:1px solid var(--linha)}
+form{background:var(--cal);border-radius:14px;padding:2rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.1rem}
+.campo{display:grid;gap:.35rem;align-content:start}
+.campo.meio{grid-column:span 1}
+.campo.dois{grid-column:span 2}
+.campo.inteiro{grid-column:1/-1}
+label{font-weight:700;font-size:.92rem}
+input,select,textarea{font:inherit;font-size:1rem;padding:.72rem .85rem;border:1.5px solid #AEBBCF;border-radius:10px;background:#fff;color:var(--tinta);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azulejo);box-shadow:0 0 0 3px rgba(31,78,140,.25)}
+textarea{min-height:90px;resize:vertical}
+.erro{color:#B3261E;font-size:.85rem;min-height:1em}
+[aria-invalid="true"]{border-color:#B3261E}
+form .btn{grid-column:1/-1;justify-self:start}
+.confirmacao{grid-column:1/-1;display:none;background:#E8EFF9;border-left:5px solid var(--azulejo);padding:1rem 1.2rem;border-radius:8px}
+.confirmacao.visivel{display:block}
+
+footer{background:var(--azul-esc);color:#C5D3E8;padding:3rem 0 2rem;font-size:.95rem}
+footer .grade{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+footer h3{color:#fff;font-size:1.05rem;margin-bottom:.6rem}
+footer ul{list-style:none;display:grid;gap:.4rem}
+footer a{color:#C5D3E8}
+.conceito{border-top:1px solid rgba(255,255,255,.15);padding-top:1.3rem;font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+
+.barra-pedido{display:none}
+
+@media (max-width:980px){
+  .hero .painel{grid-template-columns:1fr;padding:2rem}
+  .cardapio-grade{grid-template-columns:1fr}
+  .pedido{position:static}
+  .casa .grade,.reserva .grade{grid-template-columns:1fr}
+  footer .grade{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .menu{display:none;position:absolute;top:66px;left:0;right:0;background:var(--azulejo)}
+  .menu.aberto{display:block}
+  .menu ul{flex-direction:column;gap:0;padding:.3rem 20px 1rem}
+  .menu a{display:block;padding:.75rem 0}
+  .abrir-menu{display:block}
+  .hero .faixa{height:110px}
+  .hero .painel{margin-top:-60px;padding:1.6rem}
+  section{padding:3.8rem 0}
+  .itens{padding:.2rem 1.1rem}
+  .item{grid-template-columns:1fr auto}
+  form{grid-template-columns:1fr 1fr;padding:1.4rem}
+  .campo.dois{grid-column:1/-1}
+  footer .grade{grid-template-columns:1fr}
+  .barra-pedido{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;justify-content:space-between;align-items:center;
+    background:var(--jucara);color:#fff;border-radius:12px;padding:.8rem 1rem;font-weight:700;text-decoration:none;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+  .barra-pedido.visivel{display:flex}
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="container">
+    <a class="marca" href="#inicio">Casa Cuxá</a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#a-casa">A casa</a></li>
+        <li><a href="#reserva">Reservas</a></li>
+        <li><a href="#reserva">Endereço</a></li>
+      </ul>
+    </nav>
+    <button class="abrir-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero" aria-labelledby="titulo">
+    <div class="faixa azulejo" aria-hidden="true"></div>
+    <div class="container">
+      <div class="painel">
+        <div>
+          <h1 id="titulo">Comida maranhense de panela, no Centro Histórico.</h1>
+          <p class="sub">Arroz de cuxá, peixada e torta de camarão feitos do jeito de casa. Monte seu pedido pelo cardápio e envie pelo WhatsApp, ou reserve uma mesa.</p>
+          <div class="acoes">
+            <a class="btn btn-roxo" href="#cardapio">Ver o cardápio</a>
+            <a class="btn btn-linha" href="#reserva">Reservar mesa</a>
+          </div>
+        </div>
+        <div class="funcionamento">
+          <div><b>Almoço</b>Terça a domingo, das 11h às 15h</div>
+          <div><b>Jantar</b>Quinta a sábado, das 18h às 22h</div>
+          <div><b>Entrega</b>Centro, Madre Deus, Desterro e Apeadouro</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cardapio" id="cardapio" aria-labelledby="t-cardapio">
+    <div class="container">
+      <div class="topo-cardapio">
+        <div>
+          <h2 id="t-cardapio">Cardápio</h2>
+          <p class="intro">Escolha os pratos e a quantidade. No fim, o pedido vai pronto para o nosso WhatsApp.</p>
+        </div>
+      </div>
+      <div class="abas" role="tablist" aria-label="Categorias do cardápio" id="abas"></div>
+      <div class="cardapio-grade">
+        <div class="itens" id="itens" role="tabpanel"></div>
+        <aside class="pedido" id="pedido" aria-labelledby="t-pedido">
+          <h3 id="t-pedido">Seu pedido</h3>
+          <ul id="lista-pedido"><li class="vazio">Nenhum prato ainda. Use o botão + no cardápio.</li></ul>
+          <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+          <button class="btn btn-roxo" id="enviar" disabled>Enviar pedido pelo WhatsApp</button>
+          <small>Taxa de entrega de R$ 8,00 nos bairros atendidos, combinada pelo WhatsApp.</small>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="casa" id="a-casa" aria-labelledby="t-casa">
+    <div class="container grade">
+      <div class="quadro-azulejo azulejo"><span>Desde 2009<br>na Rua Exemplo</span></div>
+      <div>
+        <h2 id="t-casa">A casa</h2>
+        <p class="intro">Funcionamos em um sobrado de azulejos no Centro Histórico. A cozinha é comandada pela mesma família desde a abertura, com receitas da avó maranhense que deu nome à casa.</p>
+        <p class="intro">O peixe chega todos os dias do Portinho, e a vinagreira do cuxá vem de produtores da zona rural da Ilha. Por isso, alguns pratos podem acabar antes do fim do almoço.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reserva" id="reserva" aria-labelledby="t-reserva">
+    <div class="container grade">
+      <div>
+        <h2 id="t-reserva">Reserve sua mesa</h2>
+        <p class="intro">Reservas para até 12 pessoas. Para grupos maiores, fale pelo WhatsApp.</p>
+        <ul class="info">
+          <li><b>Endereço</b><span>Rua Exemplo, 88, Centro Histórico, São Luís - MA</span></li>
+          <li><b>WhatsApp</b><span>(98) 90000-0000</span></li>
+          <li><b>Pagamento</b><span>Pix, cartão e dinheiro</span></li>
+        </ul>
+      </div>
+      <form id="form" novalidate>
+        <div class="campo dois">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" autocomplete="name">
+          <span class="erro" id="erro-nome"></span>
+        </div>
+        <div class="campo">
+          <label for="pessoas">Pessoas</label>
+          <select id="pessoas" name="pessoas"></select>
+        </div>
+        <div class="campo">
+          <label for="data">Data</label>
+          <input id="data" name="data" type="date">
+          <span class="erro" id="erro-data"></span>
+        </div>
+        <div class="campo">
+          <label for="hora">Horário</label>
+          <select id="hora" name="hora"><option>11h30</option><option>12h</option><option>12h30</option><option>13h</option><option>13h30</option><option>19h</option><option>19h30</option><option>20h</option><option>20h30</option></select>
+        </div>
+        <div class="campo">
+          <label for="tel">WhatsApp</label>
+          <input id="tel" name="tel" inputmode="tel" placeholder="(98) 9 0000-0000">
+          <span class="erro" id="erro-tel"></span>
+        </div>
+        <div class="campo inteiro">
+          <label for="obs">Observações</label>
+          <textarea id="obs" name="obs" placeholder="Ex.: aniversário, cadeira para bebê, mesa no térreo."></textarea>
+        </div>
+        <button class="btn btn-roxo" type="submit">Pedir reserva</button>
+        <div class="confirmacao" id="confirmacao" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="grade">
+      <div>
+        <p class="marca" style="font-family:var(--titulo);font-size:1.5rem;color:#fff">Casa Cuxá</p>
+        <p style="margin-top:.6rem;max-width:34ch">Comida maranhense no Centro Histórico de São Luís.</p>
+      </div>
+      <div>
+        <h3>Horários</h3>
+        <ul><li>Almoço: ter. a dom., 11h às 15h</li><li>Jantar: qui. a sáb., 18h às 22h</li></ul>
+      </div>
+      <div>
+        <h3>Contato</h3>
+        <ul><li>(98) 90000-0000</li><li>Rua Exemplo, 88, Centro</li></ul>
+      </div>
+    </div>
+    <div class="conceito">
+      <span>Projeto conceito: restaurante, endereço, preços e contatos fictícios, criados para portfólio.</span>
+      <span>Desenvolvido por Antônio Vinicius Lima Lira</span>
+    </div>
+  </div>
+</footer>
+
+<a class="barra-pedido" id="barra" href="#pedido"><span id="barra-qtd">0 itens</span><span id="barra-total">Ver pedido</span></a>
+
+<dialog id="dialogo" aria-labelledby="t-dialogo">
+  <h3 id="t-dialogo">Mensagem do pedido</h3>
+  <pre id="mensagem"></pre>
+  <p>Neste site de exemplo, o WhatsApp não abre. No site real, este botão abre a conversa com o restaurante já com a mensagem escrita.</p>
+  <form method="dialog" style="all:unset"><button class="btn btn-roxo">Fechar</button></form>
+</dialog>
+
+<script>
+(function(){
+  var cardapio=[
+    {cat:"Entradas",itens:[
+      {n:"Pastel de camarão",d:"Seis unidades, massa fina e recheio cremoso.",p:34},
+      {n:"Casquinha de caranguejo",d:"Gratinada com farofa de manteiga.",p:22},
+      {n:"Bolinho de peixe",d:"Oito unidades com molho de pimenta de cheiro.",p:29}]},
+    {cat:"Pratos para dois",itens:[
+      {n:"Arroz de cuxá com peixe frito",d:"O prato da casa: arroz com vinagreira, gergelim e camarão seco, com pescada frita.",p:89,t:"Da casa"},
+      {n:"Peixada maranhense",d:"Peixe cozido com legumes, pirão e arroz branco.",p:112},
+      {n:"Torta de camarão",d:"Assada no forno, com arroz de cuxá e salada.",p:98},
+      {n:"Caldeirada de frutos do mar",d:"Peixe, camarão, sururu e caranguejo no caldo de coco.",p:128}]},
+    {cat:"Pratos individuais",itens:[
+      {n:"Galinha caipira ao molho",d:"Com arroz, feijão verde e farofa d'água.",p:46},
+      {n:"Peixe grelhado com cuxá",d:"Filé de pescada amarela com arroz de cuxá.",p:52},
+      {n:"Moqueca de caju",d:"Castanha e fruto do caju no leite de coco, com arroz.",p:44,t:"Vegana"}]},
+    {cat:"Sobremesas",itens:[
+      {n:"Doce de bacuri",d:"Com queijo coalho grelhado.",p:16},
+      {n:"Pudim de leite",d:"Fatia generosa, sem furinhos.",p:14},
+      {n:"Juçara com farinha d'água",d:"Tigela de 500 ml, adoçada na hora se você quiser.",p:18}]},
+    {cat:"Bebidas",itens:[
+      {n:"Guaraná Jesus",d:"Lata de 350 ml.",p:7},
+      {n:"Suco de cupuaçu",d:"Copo de 400 ml.",p:12},
+      {n:"Cajuína",d:"Garrafa de 300 ml.",p:9},
+      {n:"Água mineral",d:"Com ou sem gás, 500 ml.",p:5}]}
+  ];
+  var pedido={};
+  var real=function(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
+  var abas=document.getElementById('abas'),itens=document.getElementById('itens');
+  var atual=0;
+
+  function chave(c,i){return c+'-'+i}
+  function desenharAbas(){
+    abas.innerHTML='';
+    cardapio.forEach(function(c,k){
+      var b=document.createElement('button');
+      b.className='aba';b.setAttribute('role','tab');b.textContent=c.cat;b.id='aba-'+k;
+      b.setAttribute('aria-selected',k===atual);b.tabIndex=k===atual?0:-1;
+      b.addEventListener('click',function(){atual=k;desenharAbas();desenharItens()});
+      b.addEventListener('keydown',function(e){
+        if(e.key==='ArrowRight'||e.key==='ArrowLeft'){atual=(atual+(e.key==='ArrowRight'?1:cardapio.length-1))%cardapio.length;desenharAbas();desenharItens();document.getElementById('aba-'+atual).focus()}
+      });
+      abas.appendChild(b);
+    });
+    itens.setAttribute('aria-labelledby','aba-'+atual);
+  }
+  function desenharItens(){
+    var c=cardapio[atual];itens.innerHTML='';
+    c.itens.forEach(function(it,i){
+      var k=chave(atual,i),q=(pedido[k]||{q:0}).q;
+      var d=document.createElement('div');d.className='item';
+      d.innerHTML='<h3>'+it.n+(it.t?'<span class="tag">'+it.t+'</span>':'')+'</h3><span class="preco">'+real(it.p)+'</span><p>'+it.d+'</p>'+
+        '<div class="qtd"><button class="menos" aria-label="Tirar um '+it.n+'"'+(q?'':' hidden')+'>−</button><span'+(q?'':' hidden')+' aria-live="polite">'+q+'</span><button class="mais" aria-label="Adicionar um '+it.n+'">+</button></div>';
+      d.querySelector('.mais').addEventListener('click',function(){mudar(k,it,1)});
+      d.querySelector('.menos').addEventListener('click',function(){mudar(k,it,-1)});
+      itens.appendChild(d);
+    });
+  }
+  function mudar(k,it,delta){
+    var q=((pedido[k]||{q:0}).q)+delta;
+    if(q<=0)delete pedido[k];else pedido[k]={n:it.n,p:it.p,q:q};
+    desenharItens();resumo();
+  }
+  function resumo(){
+    var lista=document.getElementById('lista-pedido'),tot=0,n=0;lista.innerHTML='';
+    Object.keys(pedido).forEach(function(k){var x=pedido[k];tot+=x.p*x.q;n+=x.q;
+      var li=document.createElement('li');li.innerHTML='<span>'+x.q+'x '+x.n+'</span><span>'+real(x.p*x.q)+'</span>';lista.appendChild(li)});
+    if(!n)lista.innerHTML='<li class="vazio">Nenhum prato ainda. Use o botão + no cardápio.</li>';
+    document.getElementById('total').textContent=real(tot);
+    document.getElementById('enviar').disabled=!n;
+    var barra=document.getElementById('barra');
+    barra.classList.toggle('visivel',n>0);
+    document.getElementById('barra-qtd').textContent=n+(n===1?' item':' itens')+' no pedido';
+    document.getElementById('barra-total').textContent=real(tot);
+  }
+  document.getElementById('enviar').addEventListener('click',function(){
+    var linhas=['Olá! Quero fazer um pedido:'],tot=0;
+    Object.keys(pedido).forEach(function(k){var x=pedido[k];tot+=x.p*x.q;linhas.push(x.q+'x '+x.n+' ('+real(x.p*x.q)+')')});
+    linhas.push('','Total: '+real(tot),'Endereço de entrega: ');
+    document.getElementById('mensagem').textContent=linhas.join('\n');
+    document.getElementById('dialogo').showModal();
+  });
+  desenharAbas();desenharItens();resumo();
+
+  var sel=document.getElementById('pessoas');for(var i=1;i<=12;i++){var o=document.createElement('option');o.textContent=i;if(i===2)o.selected=true;sel.appendChild(o)}
+  var data=document.getElementById('data');var hoje=new Date();data.min=hoje.toISOString().slice(0,10);
+
+  var bm=document.querySelector('.abrir-menu'),menu=document.getElementById('menu');
+  bm.addEventListener('click',function(){var a=menu.classList.toggle('aberto');bm.setAttribute('aria-expanded',a);bm.textContent=a?'Fechar':'Menu'});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('aberto');bm.setAttribute('aria-expanded','false');bm.textContent='Menu'})});
+
+  var f=document.getElementById('form');
+  function marcar(c,m){c.setAttribute('aria-invalid',m?'true':'false');document.getElementById('erro-'+c.id).textContent=m||''}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();var ok=true;
+    if(f.nome.value.trim().length<2){marcar(f.nome,'Escreva seu nome.');ok=false}else marcar(f.nome,'');
+    if(!f.data.value){marcar(f.data,'Escolha a data.');ok=false}else marcar(f.data,'');
+    var d=f.tel.value.replace(/\D/g,'');
+    if(d.length<10||d.length>11){marcar(f.tel,'Informe o WhatsApp com DDD.');ok=false}else marcar(f.tel,'');
+    if(!ok){f.querySelector('[aria-invalid="true"]').focus();return}
+    var dt=f.data.value.split('-').reverse().join('/');
+    var c=document.getElementById('confirmacao');
+    c.innerHTML='<b>Pedido de reserva enviado.</b> Mesa para '+f.pessoas.value+' em '+dt+', às '+f.hora.value+'. Vamos confirmar pelo WhatsApp.';
+    c.classList.add('visivel');f.reset();sel.value='2';
+  });
+})();
+</script>
+</body>
+</html>
