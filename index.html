@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Casa Cuxá | Comida maranhense no Centro Histórico de São Luís</title>
 <meta name="description" content="Restaurante de comida maranhense no Centro Histórico de São Luís. Cardápio online, pedido pelo WhatsApp e reserva de mesa. Projeto conceito para portfólio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%231F4E8C%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%229%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M16%209l2%205%205%202-5%202-2%205-2-5-5-2%205-2z%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
+<link rel="canonical" href="https://antonio-vinicius-lima-lira.github.io/casa-cuxa/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://antonio-vinicius-lima-lira.github.io/casa-cuxa/">
+<meta property="og:title" content="Casa Cuxá | Comida maranhense em São Luís">
+<meta property="og:description" content="Cardápio online com pedido pelo WhatsApp, entrega ou retirada, e reserva de mesa. Projeto conceito.">
+<meta property="og:image" content="https://antonio-vinicius-lima-lira.github.io/casa-cuxa/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/young-serif@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/figtree@5/index.css">
 <style>
@@ -160,6 +171,19 @@ footer a{color:#C5D3E8}
     background:var(--jucara);color:#fff;border-radius:12px;padding:.8rem 1rem;font-weight:700;text-decoration:none;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
   .barra-pedido.visivel{display:flex}
 }
+
+section{scroll-margin-top:66px}
+.aberto-agora{font-weight:700}
+.aberto-agora::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#8A94A3;margin-right:.5rem}
+.aberto-agora.sim::before{background:var(--cuxa)}
+.modo{border:0;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:1rem}
+.modo legend{font-weight:700;font-size:.92rem;margin-bottom:.4rem}
+.modo label{display:flex;align-items:center;gap:.5rem;min-height:44px;padding:.4rem .7rem;border:1.5px solid var(--linha);border-radius:10px;cursor:pointer}
+.modo label:has(:checked){border-color:var(--azulejo);background:#E8EFF9}
+.modo input{width:auto;accent-color:var(--azulejo)}
+.taxa{display:flex;justify-content:space-between;margin-top:1rem;font-size:.95rem}
+.limpar{font:600 .92rem var(--texto);background:none;border:0;color:var(--azulejo);text-decoration:underline;min-height:44px;cursor:pointer}
+.qtd button{width:44px;height:44px}
 </style>
 </head>
 <body>
@@ -193,6 +217,7 @@ footer a{color:#C5D3E8}
           </div>
         </div>
         <div class="funcionamento">
+          <div class="aberto-agora" id="aberto-agora"></div>
           <div><b>Almoço</b>Terça a domingo, das 11h às 15h</div>
           <div><b>Jantar</b>Quinta a sábado, das 18h às 22h</div>
           <div><b>Entrega</b>Centro, Madre Deus, Desterro e Apeadouro</div>
@@ -215,9 +240,15 @@ footer a{color:#C5D3E8}
         <aside class="pedido" id="pedido" aria-labelledby="t-pedido">
           <h3 id="t-pedido">Seu pedido</h3>
           <ul id="lista-pedido"><li class="vazio">Nenhum prato ainda. Use o botão + no cardápio.</li></ul>
+          <fieldset class="modo"><legend>Como você quer receber</legend>
+            <label><input type="radio" name="modo" value="entrega" checked>Entrega</label>
+            <label><input type="radio" name="modo" value="retirada">Retirada</label>
+          </fieldset>
+          <div class="taxa"><span>Taxa de entrega</span><span id="taxa"></span></div>
           <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
           <button class="btn btn-roxo" id="enviar" disabled>Enviar pedido pelo WhatsApp</button>
-          <small>Taxa de entrega de R$ 8,00 nos bairros atendidos, combinada pelo WhatsApp.</small>
+          <button class="limpar" id="limpar" type="button" hidden>Limpar pedido</button>
+          <small>Entrega no Centro, Madre Deus, Desterro e Apeadouro.</small>
         </aside>
       </div>
     </div>
@@ -298,7 +329,7 @@ footer a{color:#C5D3E8}
     </div>
     <div class="conceito">
       <span>Projeto conceito: restaurante, endereço, preços e contatos fictícios, criados para portfólio.</span>
-      <span>Desenvolvido por Antônio Vinicius Lima Lira</span>
+      <span>Desenvolvido por <a href="https://antonio-vinicius-lima-lira.github.io/" style="color:inherit">Antônio Vinicius Lima Lira</a></span>
     </div>
   </div>
 </footer>
@@ -338,7 +369,12 @@ footer a{color:#C5D3E8}
       {n:"Cajuína",d:"Garrafa de 300 ml.",p:9},
       {n:"Água mineral",d:"Com ou sem gás, 500 ml.",p:5}]}
   ];
-  var pedido={};
+  var pedido={},TAXA=8;
+  /* o pedido fica guardado no aparelho se a pessoa sair da página */
+  try{var g=JSON.parse(localStorage.getItem('casa-cuxa-pedido')||'{}');
+    Object.keys(g).forEach(function(k){var x=k.split('-'),it=cardapio[x[0]]&&cardapio[x[0]].itens[x[1]],q=parseInt(g[k],10);if(it&&q>0&&q<100)pedido[k]={n:it.n,p:it.p,q:q}})}catch(e){}
+  function guardar(){try{var o={};Object.keys(pedido).forEach(function(k){o[k]=pedido[k].q});localStorage.setItem('casa-cuxa-pedido',JSON.stringify(o))}catch(e){}}
+  function modo(){return document.querySelector('[name=modo]:checked').value}
   var real=function(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
   var abas=document.getElementById('abas'),itens=document.getElementById('itens');
   var atual=0;
@@ -373,13 +409,16 @@ footer a{color:#C5D3E8}
   function mudar(k,it,delta){
     var q=((pedido[k]||{q:0}).q)+delta;
     if(q<=0)delete pedido[k];else pedido[k]={n:it.n,p:it.p,q:q};
-    desenharItens();resumo();
+    guardar();desenharItens();resumo();
   }
   function resumo(){
     var lista=document.getElementById('lista-pedido'),tot=0,n=0;lista.innerHTML='';
     Object.keys(pedido).forEach(function(k){var x=pedido[k];tot+=x.p*x.q;n+=x.q;
       var li=document.createElement('li');li.innerHTML='<span>'+x.q+'x '+x.n+'</span><span>'+real(x.p*x.q)+'</span>';lista.appendChild(li)});
     if(!n)lista.innerHTML='<li class="vazio">Nenhum prato ainda. Use o botão + no cardápio.</li>';
+    var taxa=n&&modo()==='entrega'?TAXA:0;tot+=taxa;
+    document.getElementById('taxa').textContent=modo()==='retirada'?'Grátis':real(TAXA);
+    document.getElementById('limpar').hidden=!n;
     document.getElementById('total').textContent=real(tot);
     document.getElementById('enviar').disabled=!n;
     var barra=document.getElementById('barra');
@@ -390,14 +429,26 @@ footer a{color:#C5D3E8}
   document.getElementById('enviar').addEventListener('click',function(){
     var linhas=['Olá! Quero fazer um pedido:'],tot=0;
     Object.keys(pedido).forEach(function(k){var x=pedido[k];tot+=x.p*x.q;linhas.push(x.q+'x '+x.n+' ('+real(x.p*x.q)+')')});
-    linhas.push('','Total: '+real(tot),'Endereço de entrega: ');
+    if(modo()==='entrega'){tot+=TAXA;linhas.push('Taxa de entrega ('+real(TAXA)+')','','Total: '+real(tot),'Endereço de entrega: ')}else linhas.push('','Total: '+real(tot),'Vou retirar no restaurante.');
     document.getElementById('mensagem').textContent=linhas.join('\n');
     document.getElementById('dialogo').showModal();
   });
+  document.querySelectorAll('[name=modo]').forEach(function(r){r.addEventListener('change',resumo)});
+  document.getElementById('limpar').addEventListener('click',function(){pedido={};guardar();desenharItens();resumo()});
   desenharAbas();desenharItens();resumo();
 
+  /* aberto agora, pelo horário de São Luís (UTC-3, sem horário de verão) */
+  function situacao(){
+    var l=new Date(Date.now()-3*36e5),d=l.getUTCDay(),h=l.getUTCHours()+l.getUTCMinutes()/60;
+    var almoco=d!==1,jantar=d>=4,ate=almoco&&h>=11&&h<15?'15h':(jantar&&h>=18&&h<22?'22h':'');
+    var prox=almoco&&h<11?'hoje às 11h':(jantar&&h<18?'hoje às 18h':(d===0?'terça às 11h':'amanhã às 11h'));
+    var e=document.getElementById('aberto-agora');e.classList.toggle('sim',!!ate);
+    e.textContent=ate?'Aberto agora, até as '+ate:'Fechado agora. Abre '+prox;
+  }
+  situacao();setInterval(situacao,60000);
+
   var sel=document.getElementById('pessoas');for(var i=1;i<=12;i++){var o=document.createElement('option');o.textContent=i;if(i===2)o.selected=true;sel.appendChild(o)}
-  var data=document.getElementById('data');var hoje=new Date();data.min=hoje.toISOString().slice(0,10);
+  var data=document.getElementById('data');var hoje=new Date();data.min=new Date(hoje-hoje.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 
   var bm=document.querySelector('.abrir-menu'),menu=document.getElementById('menu');
   bm.addEventListener('click',function(){var a=menu.classList.toggle('aberto');bm.setAttribute('aria-expanded',a);bm.textContent=a?'Fechar':'Menu'});
@@ -408,13 +459,15 @@ footer a{color:#C5D3E8}
   f.addEventListener('submit',function(e){
     e.preventDefault();var ok=true;
     if(f.nome.value.trim().length<2){marcar(f.nome,'Escreva seu nome.');ok=false}else marcar(f.nome,'');
-    if(!f.data.value){marcar(f.data,'Escolha a data.');ok=false}else marcar(f.data,'');
+    var ds=f.data.value?new Date(f.data.value+'T12:00').getDay():-1,noite=parseInt(f.hora.value,10)>=18;
+    var ed=ds<0?'Escolha a data.':f.data.value<f.data.min?'Escolha uma data a partir de hoje.':ds===1?'Fechamos às segundas.':noite&&ds<4?'Jantar só de quinta a sábado.':'';
+    marcar(f.data,ed);if(ed)ok=false;
     var d=f.tel.value.replace(/\D/g,'');
     if(d.length<10||d.length>11){marcar(f.tel,'Informe o WhatsApp com DDD.');ok=false}else marcar(f.tel,'');
     if(!ok){f.querySelector('[aria-invalid="true"]').focus();return}
     var dt=f.data.value.split('-').reverse().join('/');
     var c=document.getElementById('confirmacao');
-    c.innerHTML='<b>Pedido de reserva enviado.</b> Mesa para '+f.pessoas.value+' em '+dt+', às '+f.hora.value+'. Vamos confirmar pelo WhatsApp.';
+    c.innerHTML='<b>Reserva preenchida.</b> Mesa para '+f.pessoas.value+' em '+dt+', às '+f.hora.value+'. Este é um site de exemplo, então nada foi enviado.';
     c.classList.add('visivel');f.reset();sel.value='2';
   });
 })();
